@@ -1,67 +1,355 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ذهن‌کاو؛ همراه شما در مسیر روان‌شناسی، خودشناسی و رشد فردی با محتوای علمی و معتبر.">
+  <meta name="description" content="ذهن‌کاو؛ همراه شما در مسیر روان‌شناسی، خودشناسی و رشد فردی با محتوای علمی، دقیق و معتبر.">
+  <meta name="theme-color" content="#10243a">
   <title>ذهن‌کاو | فراتر از آزمون؛ کشف دنیای درون</title>
   <style>
+    :root {
+      --navy: #10243a;
+      --navy-2: #183b4b;
+      --green: #176b5b;
+      --green-light: #e8f1ed;
+      --gold: #d8bd79;
+      --cream: #f6f4ee;
+      --paper: #fffefa;
+      --ink: #203142;
+      --muted: #687783;
+      --line: #e8e4d9;
+      --shadow: 0 16px 42px rgba(16,36,58,.09);
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      background: #f5f3ed;
-      color: #17283b;
+      background: var(--cream);
+      color: var(--ink);
       line-height: 2;
     }
+    a { color: inherit; }
+    .topline { height: 4px; background: linear-gradient(90deg,var(--green),var(--gold),var(--navy)); }
     header {
-      background: #10243a;
+      background: rgba(16,36,58,.98);
       color: white;
-      padding: 22px 7%;
+      padding: 17px max(5%, calc((100% - 1180px)/2));
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand { font-size: 27px; font-weight: bold; color: #d8bd79; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 9px;
-      font-size: 14px;
-    }
-    .hero {
-      background: linear-gradient(135deg,#10243a,#174d48);
-      color: white;
-      text-align: center;
-      padding: 95px 20px;
-    }
-    .hero h1 { font-size: clamp(30px,5vw,49px); margin: 0 0 15px; }
-    .hero p { color: #e4e6df; font-size: 18px; }
-    .gold { color: #e1c47b; }
-    .button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 30px;
-      border-radius: 30px;
-      background: #d8bd79;
-      color: #10243a;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    main { max-width: 1120px; margin: auto; padding: 55px 20px; }
-    .intro { text-align: center; margin-bottom: 38px; }
-    .intro h2 { font-size: 29px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      justify-content: space-between;
       gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 5px 22px rgba(0,0,0,.12);
     }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-mark {
+      width: 43px; height: 43px; border: 1px solid rgba(216,189,121,.7);
+      border-radius: 15px 15px 15px 4px; display: grid; place-items: center;
+      color: var(--gold); font-size: 23px; font-weight: bold;
+      background: linear-gradient(145deg,rgba(23,107,91,.55),rgba(216,189,121,.08));
+    }
+    .brand-name { font-size: 23px; font-weight: bold; color: var(--gold); letter-spacing: -.5px; }
+    .brand-tag { display: block; font-size: 10px; color: #d5dde1; line-height: 1.5; font-weight: normal; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 18px; }
+    nav a { text-decoration: none; color: #e8edf0; font-size: 13px; transition: color .2s; }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      color: white; text-align: center; padding: 92px 20px 88px;
+      background:
+        radial-gradient(ellipse at 18% 18%,rgba(216,189,121,.18),transparent 30%),
+        radial-gradient(ellipse at 82% 78%,rgba(39,135,108,.3),transparent 34%),
+        linear-gradient(130deg,#10243a 0%,#153b49 58%,#145447 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; border: 1px solid rgba(216,189,121,.18);
+      border-radius: 50%; width: 330px; height: 330px; transform: rotate(28deg);
+    }
+    .hero:before { top: -225px; right: -80px; }
+    .hero:after { bottom: -260px; left: -70px; width: 410px; height: 410px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 850px; margin: auto; }
+    .eyebrow { color: var(--gold); font-size: 13px; letter-spacing: .4px; margin: 0 0 12px; }
+    .hero h1 { font-size: clamp(30px,5vw,52px); line-height: 1.55; margin: 0 auto 15px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: #e0e8e7; font-size: clamp(15px,2vw,18px); max-width: 700px; margin: 0 auto; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-block; padding: 11px 27px; border-radius: 30px;
+      text-decoration: none; font-weight: bold; font-size: 14px; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { background: var(--gold); color: var(--navy); }
+    .button-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
+    main { max-width: 1180px; margin: auto; padding: 62px 22px; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 34px; }
+    .section-kicker { color: var(--green); font-size: 12px; font-weight: bold; margin: 0 0 5px; }
+    .section-head h2 { color: var(--navy); font-size: clamp(23px,3vw,31px); margin: 0 0 8px; }
+    .section-head p { color: var(--muted); font-size: 14px; margin: 0; }
+    .intro-band {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
+      padding: 28px 30px; display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: 25px; align-items: center; box-shadow: var(--shadow);
+    }
+    .intro-band h2 { color: var(--navy); margin: 0 0 8px; font-size: 22px; }
+    .intro-band p { color: var(--muted); margin: 0; font-size: 14px; }
+    .principles { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .principle { background: var(--green-light); border-right: 3px solid var(--green); padding: 10px 13px; border-radius: 9px; font-size: 13px; color: #244b46; }
+    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 19px; }
     .card {
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      border: 1px solid #e8e2d4;
-      box-shadow: 0 8px 25px #142b
+      background: var(--paper); padding: 24px; border-radius: 17px;
+      border: 1px solid var(--line); box-shadow: 0 8px 25px rgba(20,43,60,.06);
+      display: flex; flex-direction: column; min-height: 230px; transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-number { color: var(--gold); font-family: Georgia,serif; font-size: 29px; line-height: 1.3; }
+    .card h3 { color: var(--navy); font-size: 17px; margin: 10px 0 7px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .card a { color: var(--green); font-size: 13px; font-weight: bold; text-decoration: none; margin-top: auto; }
+    .card a:hover { text-decoration: underline; }
+    .feature {
+      background: linear-gradient(120deg,#10243a,#174d48); color: white; border-radius: 23px;
+      padding: 36px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px; align-items: center;
+    }
+    .feature h2 { font-size: 25px; margin: 0 0 8px; color: var(--gold); }
+    .feature p { color: #e0e8e7; font-size: 14px; margin: 0; }
+    .feature-note { border: 1px solid rgba(216,189,121,.5); border-radius: 14px; padding: 17px; color: #f3ead2; font-size: 13px; }
+    .library { background: #edece4; border-radius: 22px; padding: 36px 25px; }
+    .library-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .library-item { background: var(--paper); border-radius: 13px; padding: 18px; border: 1px solid var(--line); }
+    .library-item h3 { font-size: 15px; color: var(--navy); margin: 0 0 5px; }
+    .library-item p { font-size: 12px; color: var(--muted); margin: 0; }
+    .trust { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .trust article { padding: 20px; border-top: 3px solid var(--green); background: white; border-radius: 0 0 13px 13px; }
+    .trust h3 { margin: 0 0 5px; color: var(--navy); font-size: 15px; }
+    .trust p { margin: 0; color: var(--muted); font-size: 12px; }
+    .notice { margin-top: 24px; padding: 15px 18px; border-radius: 12px; background: #f0eee6; color: #5d625f; font-size: 12px; }
+    footer { background: var(--navy); color: #dce4e7; padding: 38px 22px 22px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 25px; }
+    footer h3 { color: var(--gold); margin: 0 0 10px; font-size: 17px; }
+    footer p, footer a { font-size: 12px; color: #c4d0d5; }
+    footer a { display: block; text-decoration: none; margin: 5px 0; }
+    footer a:hover { color: var(--gold); }
+    .copyright { max-width: 1180px; margin: 25px auto 0; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.15); font-size: 11px; color: #9eafb6; text-align: center; }
+    @media (max-width: 850px) {
+      header { position: static; flex-direction: column; padding: 15px 18px; }
+      nav { justify-content: center; gap: 8px 13px; }
+      .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .intro-band, .feature { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 68px 18px; }
+      main { padding: 43px 16px; }
+      .cards, .library-grid, .trust, .principles { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .intro-band, .feature, .library { padding: 23px 18px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .brand-name { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a class="brand" href="#home" aria-label="ذهن‌کاو، صفحه اصلی">
+      <span class="brand-mark">ذ</span>
+      <span><span class="brand-name">ذهن‌کاو</span><span class="brand-tag">فراتر از آزمون؛ کشف دنیای درون</span></span>
+    </a>
+    <nav aria-label="منوی اصلی">
+      <a href="#about">درباره ذهن‌کاو</a>
+      <a href="#tests">آزمون‌ها</a>
+      <a href="#learning">یادگیری و رشد</a>
+      <a href="#culture">فرهنگ و تاریخ</a>
+      <a href="#library">کتاب‌خانه</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="eyebrow">شناخت عمیق‌تر، انتخاب آگاهانه‌تر</p>
+      <h1>فراتر از آزمون؛ <span>کشف دنیای درون</span></h1>
+      <p>ذهن‌کاو فضایی برای شناخت بهتر خود، فهم رابطه‌ها، رشد فردی و آشنایی با دانش روان‌شناسی و فرهنگ ایرانی است؛ با احترام به علم، تفاوت‌های فردی و تجربه انسانی.</p>
+      <div class="hero-actions">
+        <a class="button button-gold" href="#tests">آشنایی با آزمون‌ها</a>
+        <a class="button button-outline" href="#about">ذهن‌کاو را بشناسید</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="intro-band">
+        <div>
+          <p class="section-kicker">نگاه و رویکرد ما</p>
+          <h2>خودشناسی، با تکیه بر آگاهی و شواهد</h2>
+          <p>قرار نیست یک آزمون یا یک برچسب، تمام شخصیت شما را تعریف کند. در ذهن‌کاو تلاش می‌کنیم مفاهیم روان‌شناسی را روشن و قابل‌فهم توضیح دهیم، محدودیت ابزارها را صادقانه بیان کنیم و به شما کمک کنیم پرسش‌های دقیق‌تری درباره خود و زندگی‌تان مطرح کنید.</p>
+        </div>
+        <div class="principles">
+          <div class="principle">محتوای مستند و قابل بررسی</div>
+          <div class="principle">تفکیک علم از سرگرمی</div>
+          <div class="principle">احترام به تفاوت‌های فردی</div>
+          <div class="principle">بازبینی و به‌روزرسانی محتوا</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tests" style="padding-top:68px">
+      <div class="section-head">
+        <p class="section-kicker">شناخت و خودارزیابی</p>
+        <h2>آزمون‌ها و مسیرهای خودشناسی</h2>
+        <p>هر ابزار باید هدف، روش امتیازدهی، پشتوانه علمی و محدودیت‌های مشخص داشته باشد. آزمون‌های این بخش به‌تدریج و پس از بررسی علمی منتشر می‌شوند.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-number">01</div>
+          <h3>شناخت ویژگی‌های شخصیتی</h3>
+          <p>آشنایی با ابعاد شخصیت، از جمله الگوی پنج‌عاملی؛ بدون تقلیل انسان به چند صفت ساده.</p>
+          <a href="#standards">آشنایی با معیارهای علمی ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">02</div>
+          <h3>استعدادها و توانمندی‌ها</h3>
+          <p>شناخت علایق، توانایی‌ها و زمینه‌های قابل رشد برای انتخاب‌های تحصیلی و شغلی آگاهانه‌تر.</p>
+          <a href="#standards">درباره اعتبار ابزارها ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">03</div>
+          <h3>خودشناسی و نقاط قوت</h3>
+          <p>فرصتی برای تأمل درباره ارزش‌ها، عادت‌ها، انگیزه‌ها و توانمندی‌های فردی.</p>
+          <a href="#learning">مطالعه مطالب رشد فردی ←</a>
+        </article>
+      </div>
+      <div class="notice">توجه: در این نسخه، آزمون تعاملی و گزارش پولی هنوز فعال نیست. ابزارها پس از بررسی منابع، حقوق استفاده، کیفیت ترجمه و شواهد اعتبارسنجی به سایت افزوده خواهند شد.</div>
+    </section>
+
+    <section id="learning" style="padding-top:68px">
+      <div class="section-head">
+        <p class="section-kicker">زندگی روزمره و رشد</p>
+        <h2>دانش روان‌شناسی در زندگی واقعی</h2>
+        <p>مفاهیم کاربردی برای رابطه بهتر با خود، خانواده و جهان پیرامون.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-number">A</div>
+          <h3>ازدواج و شناخت رابطه</h3>
+          <p>گفت‌وگو، اعتماد، تفاوت‌ها، آمادگی پیش از ازدواج و تصمیم‌گیری مسئولانه.</p>
+          <a href="#standards">اصول محتوای مسئولانه ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">B</div>
+          <h3>دنیای کودک من</h3>
+          <p>رشد کودک و نوجوان، ارتباط والد و فرزند، مرزبندی سالم و پرورش مهارت‌های هیجانی.</p>
+          <a href="#standards">رویکرد علمی ما ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">C</div>
+          <h3>مسیر موفقیت و رشد فردی</h3>
+          <p>هدف‌گذاری، مدیریت زمان، غلبه بر اهمال‌کاری، تمرکز و ساخت عادت‌های پایدار.</p>
+          <a href="#library">کتاب‌های مرتبط ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">D</div>
+          <h3>روان‌شناسی رنگ‌ها</h3>
+          <p>ادراک رنگ و ارتباط احتمالی آن با احساس و رفتار؛ با توجه به زمینه فرهنگی و تفاوت‌های فردی.</p>
+          <a href="#standards">مرز علم و برداشت شخصی ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">E</div>
+          <h3>هم‌زیستی با حیوانات</h3>
+          <p>مروری متعادل بر همراهی انسان و حیوانات خانگی، احساس تعلق، مسئولیت و رفاه حیوان.</p>
+          <a href="#standards">نگاه مبتنی بر شواهد ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">F</div>
+          <h3>باشگاه بازی‌های ذهن‌کاو</h3>
+          <p>معماها، چالش‌های حافظه و بازی‌های فکری برای سرگرمی و تمرین؛ نه سنجش رسمی هوش.</p>
+          <a href="#standards">تفاوت بازی و آزمون ←</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="culture" style="padding-top:68px">
+      <div class="feature">
+        <div>
+          <p class="eyebrow">ریشه‌ها، روایت‌ها و هویت</p>
+          <h2>فرهنگ و ریشه‌های ایران</h2>
+          <p>از زبان‌ها و گویش‌های محلی تا تاریخ ایران باستان، ادبیات، آیین‌ها و چهره‌های اثرگذار؛ با تفکیک روشن میان سند تاریخی، روایت ادبی، اسطوره و برداشت امروزی.</p>
+        </div>
+        <div class="feature-note">در این مسیر، چهره‌هایی چون کوروش بزرگ و میراث هخامنشیان، در کنار گنجینه ادبی و فرهنگی ایران، با ارجاع به منابع معتبر معرفی خواهند شد.</div>
+      </div>
+      <div class="cards" style="margin-top:19px">
+        <article class="card">
+          <div class="card-number">01</div>
+          <h3>راز شخصیت ماه تولدت</h3>
+          <p>روایت‌های نمادین و اسطوره‌ای ماه‌های سال، در بخشی مستقل و با برچسب سرگرمی؛ نه علم شخصیت‌شناسی.</p>
+          <a href="#standards">درباره مرزبندی علمی ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">02</div>
+          <h3>زبان‌ها و گویش‌های ایران</h3>
+          <p>واژه‌ها، ضرب‌المثل‌ها و روایت‌های محلی از گوشه‌گوشه ایران.</p>
+          <a href="#about">آشنایی با رویکرد تحریریه ←</a>
+        </article>
+        <article class="card">
+          <div class="card-number">03</div>
+          <h3>تاریخ و چهره‌های ماندگار</h3>
+          <p>آشنایی با دوره‌های تاریخی، آثار باستانی، اندیشمندان و میراث فرهنگی ایران.</p>
+          <a href="#about">معیار انتخاب منابع ←</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="library" style="padding-top:68px">
+      <div class="library">
+        <div class="section-head">
+          <p class="section-kicker">خواندن، شنیدن، آموختن</p>
+          <h2>کتاب‌خانه منتخب ذهن‌کاو</h2>
+          <p>معرفی کتاب‌های ارزشمند و در ادامه، کتاب‌های صوتی با مجوز قانونی ناشر یا صاحب اثر.</p>
+        </div>
+        <div class="library-grid">
+          <div class="library-item"><h3>روان‌شناسی و خودشناسی</h3><p>کتاب‌هایی برای شناخت بهتر ذهن و رفتار.</p></div>
+          <div class="library-item"><h3>خانواده و روابط</h3><p>منابعی برای گفت‌وگو و رابطه سالم‌تر.</p></div>
+          <div class="library-item"><h3>تاریخ و ادبیات</h3><p>آثاری برای شناخت ریشه‌ها و روایت‌ها.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" style="padding-top:68px">
+      <div class="section-head">
+        <p class="section-kicker">اعتماد، دقت و شفافیت</p>
+        <h2>استانداردهای محتوایی ذهن‌کاو</h2>
+        <p>اعتبار علمی یک ادعا یا آزمون باید قابل بررسی باشد؛ نه صرفاً با ظاهر حرفه‌ای یا عنوان‌های جذاب پذیرفته شود.</p>
+      </div>
+      <div class="trust">
+        <article><h3>منابع قابل پیگیری</h3><p>برای مطالب علمی، منابع معتبر و تاریخ آخرین بازبینی درج خواهد شد.</p></article>
+        <article><h3>بیان محدودیت‌ها</h3><p>نتیجه آزمون جای تشخیص تخصصی یا نظر روان‌شناس واجد صلاحیت را نمی‌گیرد.</p></article>
+        <article><h3>تفکیک علم و سرگرمی</h3><p>مطالب نمادین، طالع‌بینی و بازی‌ها از ارزیابی‌های مبتنی بر پژوهش جدا می‌مانند.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>ذهن‌کاو</h3>
+        <p>فراتر از آزمون؛ کشف دنیای درون.<br>فضایی برای خودشناسی، یادگیری و نگاه دقیق‌تر به زندگی.</p>
+      </div>
+      <div>
+        <h3>بخش‌های سایت</h3>
+        <a href="#tests">آزمون‌ها و خودشناسی</a>
+        <a href="#learning">یادگیری و رشد فردی</a>
+        <a href="#culture">فرهنگ و تاریخ ایران</a>
+      </div>
+      <div>
+        <h3>شفافیت</h3>
+        <a href="#standards">اصول علمی و منابع</a>
+        <a href="#about">درباره ذهن‌کاو</a>
+      </div>
+    </div>
+    <div class="copyright">© تمامی حقوق محتوایی و هویت برند ذهن‌کاو محفوظ است.</div>
+  </footer>
+</body>
+</html>
